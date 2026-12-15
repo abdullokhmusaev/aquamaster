@@ -1,0 +1,49 @@
+# Production on a VPS (decision A3). Secrets/config: copy .env.example → .env.production (never commit).
+# Postgres is your own (decision A13): point DATABASE_URL at it. If it runs on this same host in
+# Docker, put it on the `internal` network and use its service name as the host.
+x-build: &build
+  context: .
+  args:
+    NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+    NEXT_PUBLIC_TELEGRAM_BOT_USERNAME: ${NEXT_PUBLIC_TELEGRAM_BOT_USERNAME}
+    NEXT_PUBLIC_TELEGRAM_CHANNEL_URL: ${NEXT_PUBLIC_TELEGRAM_CHANNEL_URL:-https://t.me/AquaMaster_01}
+    NEXT_PUBLIC_INSTAGRAM_URL: ${NEXT_PUBLIC_INSTAGRAM_URL:-}
+    NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+    NEXT_PUBLIC_YANDEX_METRICA_ID: ${NEXT_PUBLIC_YANDEX_METRICA_ID:-}
+    NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION:-}
+    NEXT_PUBLIC_YANDEX_VERIFICATION: ${NEXT_PUBLIC_YANDEX_VERIFICATION:-}
+
+services:
+  app:
+    build: { <<: *build, target: runner }
+    env_file: .env.production
+    restart: unless-stopped
+    networks: [internal]
+
+  # One-off jobs: `docker compose run --rm tools pnpm db:migrate | pnpm bot:setup | pnpm db:smoke`
+  tools:
+    build: { <<: *build, target: tools }
+    env_file: .env.production
+    profiles: [tools]
+    networks: [internal]
+
+  # HTTPS (Let's Encrypt, automatic). Telegram webhooks require HTTPS.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+    networks: [internal]
+
+networks:
+  internal:
+
+volumes:
+  caddy_data:
+  caddy_config:

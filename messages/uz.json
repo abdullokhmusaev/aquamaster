@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "titleTemplate": "%s — AQUA MASTER",
+    "defaultTitle": "AQUA MASTER — akvarium xizmatlari Toshkentda, 24/7",
+    "defaultDescription": "Akvariumlarni tozalash, suvni almashtirish, uskunalarni sozlash va bezatish. Toshkent shahri va barcha viloyatlar, 24/7. Telegram orqali yozing."
+  },
+  "a11y": {
+    "skipToContent": "Asosiy qismga o‘tish",
+    "openMenu": "Menyuni ochish",
+    "mainNav": "Asosiy menyu",
+    "language": "Til"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "services": "Xizmatlar",
+    "gallery": "Ishlarimiz",
+    "process": "Qanday ishlaymiz",
+    "about": "Biz haqimizda",
+    "faq": "Savollar",
+    "contacts": "Aloqa",
+    "privacy": "Maxfiylik"
+  },
+  "cta": {
+    "telegram": "Telegram orqali yozish",
+    "telegramShort": "Telegram",
+    "call": "Qo‘ng‘iroq",
+    "callPerson": "Qo‘ng‘iroq qilish — {name}"
+  },
+  "footer": {
+    "open247": "24/7 — har kuni, kecha-kunduz",
+    "coverage": "Toshkent shahri va barcha viloyatlar",
+    "contacts": "Aloqa",
+    "follow": "Bizni kuzating",
+    "channel": "Telegram kanal",
+    "instagram": "Instagram",
+    "bot": "Telegram bot",
+    "rights": "© {year} AQUA MASTER"
+  },
+  "language": {
+    "uz": "O‘zbekcha",
+    "ru": "Русский",
+    "uzShort": "UZ",
+    "ruShort": "RU"
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "text": "Bu sahifa mavjud emas yoki ko‘chirilgan.",
+    "back": "Bosh sahifaga qaytish"
+  },
+  "common": {
+    "more": "Batafsil",
+    "seeAll": "Hammasini ko‘rish",
+    "all": "Barchasi",
+    "before": "Oldin",
+    "after": "Keyin",
+    "compare": "Oldin va keyin rasmlarini solishtirish",
+    "playVideo": "Videoni ko‘rish: {title}",
+    "close": "Yopish",
+    "openPhoto": "Rasmni kattalashtirish: {alt}",
+    "photoSoon": "Rasm tez orada",
+    "priceFrom": "{price} so‘mdan",
+    "volume": "{liters} litr",
+    "channelMore": "Telegram kanalda ko‘proq",
+    "breadcrumb": "Navigatsiya",
+    "todoAnswer": "Javob tez orada"
+  },
+  "contacts": {
+    "open247": "24/7 — har kuni, kecha-kunduz"
+  }
+}

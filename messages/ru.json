@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "titleTemplate": "%s — AQUA MASTER",
+    "defaultTitle": "AQUA MASTER — обслуживание аквариумов в Ташкенте, 24/7",
+    "defaultDescription": "Чистка аквариумов, замена воды, настройка оборудования и оформление. Ташкент и все области, 24/7. Напишите нам в Telegram."
+  },
+  "a11y": {
+    "skipToContent": "Перейти к содержимому",
+    "openMenu": "Открыть меню",
+    "mainNav": "Главное меню",
+    "language": "Язык"
+  },
+  "nav": {
+    "home": "Главная",
+    "services": "Услуги",
+    "gallery": "Наши работы",
+    "process": "Как мы работаем",
+    "about": "О нас",
+    "faq": "Вопросы",
+    "contacts": "Контакты",
+    "privacy": "Конфиденциальность"
+  },
+  "cta": {
+    "telegram": "Написать в Telegram",
+    "telegramShort": "Telegram",
+    "call": "Позвонить",
+    "callPerson": "Позвонить — {name}"
+  },
+  "footer": {
+    "open247": "24/7 — ежедневно, круглосуточно",
+    "coverage": "Ташкент и все области Узбекистана",
+    "contacts": "Контакты",
+    "follow": "Подписывайтесь",
+    "channel": "Telegram-канал",
+    "instagram": "Instagram",
+    "bot": "Telegram-бот",
+    "rights": "© {year} AQUA MASTER"
+  },
+  "language": {
+    "uz": "O‘zbekcha",
+    "ru": "Русский",
+    "uzShort": "UZ",
+    "ruShort": "RU"
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "text": "Такой страницы нет или она была перемещена.",
+    "back": "На главную"
+  },
+  "common": {
+    "more": "Подробнее",
+    "seeAll": "Смотреть все",
+    "all": "Все",
+    "before": "До",
+    "after": "После",
+    "compare": "Сравнить фото до и после",
+    "playVideo": "Смотреть видео: {title}",
+    "close": "Закрыть",
+    "openPhoto": "Увеличить фото: {alt}",
+    "photoSoon": "Фото скоро",
+    "priceFrom": "от {price} сум",
+    "volume": "{liters} л",
+    "channelMore": "Больше в Telegram-канале",
+    "breadcrumb": "Навигация",
+    "todoAnswer": "Ответ скоро"
+  },
+  "contacts": {
+    "open247": "24/7 — ежедневно, круглосуточно"
+  }
+}

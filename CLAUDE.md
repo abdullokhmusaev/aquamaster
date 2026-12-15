@@ -1,7 +1,8 @@
 # CLAUDE.md — AQUA MASTER
 
 You are building the MVP for **AQUA MASTER**, an aquarium-services business in Uzbekistan
-(Tashkent + all regions, 24/7). The repo is a freshly cloned **create-t3-app** scaffold.
+(Tashkent + all regions, 24/7). The repo is a **create-t3-app** app (generated with v7.40.0 in M0:
+Drizzle + tRPC + Tailwind, no auth — see decisions A2/A12).
 Your job is to build the MVP on top of it, milestone by milestone, and to **ask the owner
 (the user) business and architecture questions** at the right moments instead of guessing.
 
@@ -68,6 +69,7 @@ pnpm db:generate    # drizzle-kit generate (migrations)
 pnpm db:migrate     # apply migrations
 pnpm db:push        # dev only
 pnpm db:studio      # browse data (this is the owner's "CRM" for now)
+pnpm test           # vitest unit tests (pure functions)
 pnpm typecheck && pnpm lint && pnpm build
 ```
 

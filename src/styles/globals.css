@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/*
+ * AQUA MASTER design tokens (decision B12: proposed palette, pending owner approval).
+ * "Fresh water": deep teal/aqua primary, warm coral for CTAs. All text pairs meet WCAG AA:
+ * coral-600/white 5.0:1 · sea-700/white 6.3:1 · ink/surface 14.5:1 · muted/white 6.4:1.
+ */
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Noto Color Emoji";
+
+  --color-sea-50: #effcfb;
+  --color-sea-100: #cdf3ef;
+  --color-sea-200: #9de7e0;
+  --color-sea-300: #5fd6cd;
+  --color-sea-400: #2dbdb5;
+  --color-sea-500: #12a19b;
+  --color-sea-600: #0b8381;
+  --color-sea-700: #0b6b6b;
+  --color-sea-800: #0c5657;
+  --color-sea-900: #0d4446;
+  --color-sea-950: #062b2d;
+
+  --color-coral-50: #fff4ef;
+  --color-coral-100: #ffe3d6;
+  --color-coral-400: #f98a62;
+  --color-coral-500: #ec6a3f;
+  --color-coral-600: #c2461f;
+  --color-coral-700: #a3391a;
+
+  --color-ink: #0b2a2e;
+  --color-muted: #4a6366;
+  --color-surface: #f4fbfb;
+  --color-line: #d7e8e8;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(6 43 45 / 0.06), 0 8px 24px -12px rgb(6 43 45 / 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-coral-500;
+  }
+  /* Room for the sticky mobile CTA bar so it never covers the footer. */
+  @media (max-width: 767px) {
+    body {
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+  }
+}
