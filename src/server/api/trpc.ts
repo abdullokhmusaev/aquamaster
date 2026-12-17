@@ -19,8 +19,7 @@ import { db } from "~/server/db";
  *
  * These allow you to access things when processing a request, like the database, the session, etc.
  *
- * This helper generates the "internals" for a tRPC context. The API handler and RSC clients each
- * wrap this and provides the required context.
+ * Built per request by the API process (`src/server/api/main.ts`) from the incoming headers.
  *
  * @see https://trpc.io/docs/server/context
  */

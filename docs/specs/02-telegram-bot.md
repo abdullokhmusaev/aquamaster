@@ -1,5 +1,11 @@
 # 02 — Telegram bot (MVP)
 
+> **Superseded in part (2026-12-16, decisions A3/A5/A15/A16 in `04-decisions.md`):** no webhook
+> route and no Docker/Caddy. The app runs as three separate processes — **web** (Next.js,
+> aquamaster.uz), **api** (Node HTTP, api.aquamaster.uz: `/health`, `/trpc/*`) and **bot**
+> (grammY long polling) — built locally with `pnpm bundle` and copied to the VPS. See
+> `docs/deploy.md`. Webhook/Vercel/Docker passages below are kept for history.
+
 Library: **grammY** (TypeScript-first, serverless-friendly). Add `grammy` only; no plugins are
 needed for the MVP (no sessions, no conversations — the flow is stateless).
 

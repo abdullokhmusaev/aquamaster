@@ -1,13 +1,11 @@
 import { type Config } from "drizzle-kit";
 
-import { env } from "~/env";
+import { dbEnv } from "~/server/env";
 
 export default {
   schema: "./src/server/db/schema.ts",
   dialect: "postgresql",
   casing: "snake_case",
-  dbCredentials: {
-    url: env.DATABASE_URL,
-  },
+  dbCredentials: { url: dbEnv().DATABASE_URL },
   tablesFilter: ["aquamaster_*"],
 } satisfies Config;

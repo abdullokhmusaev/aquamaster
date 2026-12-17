@@ -46,3 +46,9 @@ yarn-error.log*
 .idea
 # media originals (optimized copies live in public/media)
 /media-src/
+
+# release bundles (pnpm bundle)
+/dist/
+/release/
+# production public values for `pnpm bundle` (never commit)
+.env.production

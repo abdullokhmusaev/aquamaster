@@ -12,6 +12,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const config = {
   // Self-contained server for the Docker image (decision A3: VPS). Harmless elsewhere.
   output: "standalone",
+  // Not needed at runtime; keeps the bundle smaller.
+  outputFileTracingExcludes: { "*": ["node_modules/typescript/**"] },
   images: {
     formats: ["image/avif", "image/webp"],
   },

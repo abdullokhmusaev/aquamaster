@@ -62,9 +62,10 @@ milestone. The phone numbers in the welcome template (`+998901234567`) are place
 ## Commands (verify against package.json in M0)
 
 ```bash
-pnpm dev            # Next.js dev server
-pnpm bot:dev        # bot via long polling (dev bot token) — added in M2
-pnpm bot:setup      # setWebhook + setMyCommands + descriptions — added in M2
+pnpm dev            # web process: Next.js dev server
+pnpm api:dev        # api process (api.aquamaster.uz): /health, /trpc/*
+pnpm bot:dev        # bot process: long polling (dev bot token)
+pnpm bundle         # production bundle → dist/{web,api,bot,migrate} + release/*.tgz
 pnpm db:generate    # drizzle-kit generate (migrations)
 pnpm db:migrate     # apply migrations
 pnpm db:push        # dev only
@@ -87,16 +88,20 @@ pnpm typecheck && pnpm lint && pnpm build
 - Uzbek is written in Latin script. Use the apostrophe style of the owner's template (`o‘`, `g‘`,
   U+2018) consistently everywhere.
 - Telegram messages are sent as **plain text** (no `parse_mode`) unless you escape properly.
-- All env vars go through `src/env.js` (`@t3-oss/env-nextjs`); update `.env.example` when adding one.
+- Env vars: website → `src/env.js` (`@t3-oss/env-nextjs`); api/bot/migrate → `src/server/env.ts`
+  (per-process zod groups). Update `.env.example` when adding one.
+- Three separate processes (web, api, bot) — keep them independent: the website never imports
+  `src/server/*`, Next.js has no `/api` routes (the API lives on api.aquamaster.uz).
 - All `t.me` links are built with `src/lib/telegram-links.ts`. Never hand-write a bot deep link.
 - Telegram user ids are 64-bit: store as `bigint` (mode `number` is safe, ids are ≤ 52 bits).
 - Don't upgrade major dependency versions, and don't add heavy dependencies (UI kits, animation
   libs, CMS, state managers), without asking.
-- No secrets in git. Use a separate **dev bot token** locally; the production bot runs on webhooks.
+- No secrets in git. Use a separate **dev bot token** locally; the production bot runs as its own
+  long-polling process on the VPS (only one poller per token).
 
 ## Definition of done (MVP)
 
 See acceptance criteria in `00-overview.md`. In short: every CTA on the site lands in the bot
 with a source payload; `/start` saves the person and sends the template; sharing a phone saves it
 and staff see it in the staff group within seconds; site is fast on mid-range Android over 4G;
-deployed with the webhook set.
+deployed as three processes on the VPS (see `docs/deploy.md`).

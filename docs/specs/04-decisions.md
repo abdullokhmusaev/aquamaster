@@ -52,7 +52,11 @@ Status: decided · Answer: **Two tables** — `aquamaster_potential_client` + `a
 
 ### A5 · Where the bot runs
 Options: **Webhook route inside the Next.js app (Recommended)** · Separate Node process (long polling) on a VPS.
-Status: decided · Answer: Webhook route inside the Next.js app (`/api/telegram/webhook`); long polling only for local dev with a dev bot. · Date: 2026-12-15
+Status: decided · ~~Answer (2026-12-15): webhook route inside the Next.js app.~~
+**Revised 2026-12-16:** separate Node process with **long polling** (dev and production). Entry
+`src/server/bot/main.ts` → bundle `bot/index.mjs`. Commands/descriptions are synced on every start
+(no `bot:setup` step). No public endpoint needed; one poller per token. Webhook route and
+`TELEGRAM_WEBHOOK_SECRET` removed.
 
 ### B1 · Real contact data
 Ask: real phone numbers and the name for each (template shows `+998901234567` twice as placeholders).
@@ -148,11 +152,28 @@ Status: decided · Answer: Yes — short plain-language page (built in M4), now 
 ### A3 · Hosting
 Options: **Vercel + Neon/Supabase Postgres in EU (Recommended)** · VPS (Docker) — possibly in Uzbekistan · AWS (SST/OpenNext).
 Note: data-law reminder in `01-architecture.md` → owner should confirm with a lawyer.
-Status: decided · Answer: **VPS + Docker** next to the owner's Postgres: `Dockerfile` (Next standalone `runner` + `tools` target for migrations/bot setup), `docker-compose.yml`, Caddy for automatic HTTPS (`deploy/Caddyfile`). Runbook: `docs/deploy.md`. · Date: 2026-12-15
+Status: decided · ~~Answer (2026-12-15): VPS + Docker + Caddy.~~
+**Revised 2026-12-16:** VPS managed fully by the owner (DevOps course project) — **no Docker, no
+Caddy**. Build locally with `pnpm bundle`, copy the tarball to the VPS (scp/sftp), run three
+plain `node` processes with one `.env`; Postgres runs locally on the VPS. Reverse proxy / TLS /
+process supervision are the owner's choice. Runbook: `docs/deploy.md`.
+
+### A15 · Process layout (added 2026-12-16)
+Status: decided · Answer: three independent processes, monitored/debugged separately:
+**web** (Next.js standalone, aquamaster.uz) · **api** (plain Node HTTP server, `api.aquamaster.uz`:
+`/health`, `/trpc/*`; own subdomain so it never collides with page paths) · **bot** (long polling).
+Next.js has no `/api/*` routes; the website does not import `src/server/*` and needs no DB.
+Plus a one-shot **migrate** entry. · Date: 2026-12-16
+
+### A16 · Build & ship (added 2026-12-16)
+Status: decided · Answer: `pnpm bundle` → `dist/{web,api,bot,migrate}` + `release/aquamaster-<sha>.tgz`.
+web = Next standalone output (+ static, public); api/bot/migrate = single ESM files via esbuild
+(all deps inlined) → no `npm install` on the VPS, only Node ≥ 22. Env split: `src/env.js` (web,
+public, build-time) and `src/server/env.ts` (api/bot/migrate, runtime, per-process zod groups). · Date: 2026-12-16
 
 ### B13 · Domain
 Ask: domain name (bought? which registrar? `.uz` requires local registration).
-Status: decided · Answer: Not yet — `NEXT_PUBLIC_SITE_URL` / `SITE_DOMAIN` are TODO(owner). · Date: 2026-12-15
+Status: decided · Answer: Not yet — `NEXT_PUBLIC_SITE_URL` is TODO(owner) (aquamaster.uz + api.aquamaster.uz assumed). · Date: 2026-12-15
 
 ---
 
@@ -194,3 +215,7 @@ Status: decided · Answer: Not yet — `NEXT_PUBLIC_SITE_URL` / `SITE_DOMAIN` ar
 - **2026-12-15 · M5** — `robots.txt` disallows `/api/` and `/book` (redirect only).
 - **2026-12-15 · M6** — Spec default was Vercel; owner chose VPS + Docker. `next.config.js` → `output: "standalone"` (sharp for image optimization is traced into the bundle). Docker build validates env with a dummy `DATABASE_URL` (the build never touches the DB) so a bad `NEXT_PUBLIC_*` fails the build. Docker isn't installed on the dev machine, so the image itself is untested; the standalone server was run and checked locally (pages, `/book`, webhook 503/401, image optimizer).
 - **2026-12-15 · M0** — `next lint` is deprecated in Next 15.5 (removed in 16) but still works; kept as the scaffold ships it.
+- **2026-12-16 · M6 rev.** — Owner reversed A3/A5 (see above). Removed: `Dockerfile`, `docker-compose.yml`, `deploy/Caddyfile`, `.dockerignore`, `src/app/api/*` (webhook + tRPC routes), `src/trpc/*` client plumbing and its deps (`@tanstack/react-query`, `@trpc/client`, `@trpc/react-query`, `server-only`), `scripts/bot-dev.ts`, `scripts/bot-setup.ts`, `SITE_DOMAIN`, `TELEGRAM_WEBHOOK_SECRET`. Added `esbuild` (devDependency, bundler for api/bot/migrate). M2 deviations about the webhook route / `bot:dev` webhook guard no longer apply; the `errorBoundary` is kept so a later switch back to webhooks needs no handler change.
+- **2026-12-16 · M6 rev.** — Cross-platform bundle: Next's standalone trace copies **native** sharp for the build machine (darwin-arm64), which would crash image optimization on the Linux VPS. `pnpm bundle` removes the native `@img/sharp-*` packages and installs `@img/sharp-wasm32` (same version) into `dist/web` — slower than native but OS/CPU-independent; verified `/_next/image` returns AVIF from the bundle. If image CPU becomes an issue, build on Linux (or install native sharp on the VPS) instead. `typescript` is excluded from the standalone trace.
+- **2026-12-16 · M6 rev.** — `tsx` dev scripts: `pnpm api:dev` / `pnpm bot:dev` use `tsx watch` (restart on change). `drizzle.config.ts` reads `DATABASE_URL` through `src/server/env.ts`. Migrations on the VPS run via `drizzle-orm`'s migrator (`migrate/index.mjs`), no drizzle-kit needed there.
+- **2026-12-16 · M6 rev.** — Verified from an unpacked tarball with plain `node --env-file`: migrate (on PGlite socket server, temporary), api `/health` 200 `{db:true}` + `/trpc/health.ping` + 404 + CORS allow/deny + SIGTERM shutdown, web pages/`/book`/no `/api`/image optimizer, bot exits with a clear env error without a token and logs Telegram 401 with an invalid one. Real-token polling remains a manual check.

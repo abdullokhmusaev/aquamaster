@@ -28,9 +28,9 @@ export function createBot({ token, db, staffChatId, links }: CreateBotOptions): 
   const deps: BotDeps = { db, links, staff: createStaffNotifier(bot.api, staffChatId) };
 
   // One failing update must never stop the bot. A 403 in a private chat = the user blocked us.
-  // `bot.catch` only covers long polling; on webhooks grammY rethrows, the route would answer 500
-  // and Telegram would redeliver the update (duplicate replies). So every handler runs inside an
-  // error boundary, and `bot.catch` uses the same handler for anything outside it.
+  // Long polling (current setup) reports errors to `bot.catch`. The error boundary makes the same
+  // handler apply in webhook mode too (where grammY would otherwise rethrow → Telegram redelivers
+  // the update → duplicate replies), so switching modes later needs no change here.
   const onError = async ({ ctx, error }: BotError<BotContext>) => {
     if (error instanceof GrammyError && error.error_code === 403 && ctx.chat?.type === "private" && ctx.from) {
       await markBotBlocked(db, ctx.from.id).catch((e: unknown) =>
