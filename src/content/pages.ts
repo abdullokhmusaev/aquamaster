@@ -104,7 +104,10 @@ export const PAGES = {
       ru: "AQUA MASTER — специалисты по аквариумам. Ташкент и все области, 24/7.",
     },
     storyTitle: { uz: "Bizning hikoyamiz", ru: "Наша история" },
-    story: null as L10n | null, // TODO(owner): your story
+    story: { 
+      uz: "Biz 2016-yildan boshlab akvarium sohasida faol ishtakorlik qilyapmiz. Bizning jamoa akvariumlar uchun keng ko'lamli tajriba va bilimlarga ega.",
+      ru: "Мы предлагаем услуги по уходу за аквариумами с 2016 года. Наша команда имеет большой опыт в уходе и оформлении аквариумов."
+    }, // TODO(owner): your story
     teamTitle: { uz: "Jamoa", ru: "Команда" },
     channelTitle: { uz: "Jonli portfolio", ru: "Живое портфолио" },
     channelText: {

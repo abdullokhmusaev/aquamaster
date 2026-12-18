@@ -17,8 +17,8 @@ export const BRAND_NAME = "AQUA MASTER";
 
 /** TODO(owner): real phone numbers (decision B1). Both are placeholders from the template. */
 export const PHONES: readonly ContactPhone[] = [
-  { name: "Abraham", e164: "+998901234567", placeholder: true },
-  { name: "Noah", e164: "+998901234567", placeholder: true },
+  { name: "Ismoil", e164: "+998935858687", placeholder: true },
+  { name: "Izzatilla", e164: "+998998857983", placeholder: true },
 ];
 
 /** Available around the clock (owner's template: "24/7 — 24 SOAT, 7 KUN"). */
@@ -34,6 +34,6 @@ export const TAGLINE: L10n = {
  * null and the site shows a visible TODO(owner) marker.
  */
 export const TRUST_STATS: readonly TrustStat[] = [
-  { value: null, label: { uz: "yillik tajriba", ru: "лет опыта" } }, // TODO(owner)
-  { value: null, label: { uz: "tozalangan akvarium", ru: "аквариумов обслужено" } }, // TODO(owner)
+  { value: "10", label: { uz: "yillik tajriba", ru: "лет опыта" } }, // TODO(owner)
+  { value: "500+", label: { uz: "tozalangan akvarium", ru: "аквариумов обслужено" } }, // TODO(owner)
 ];
