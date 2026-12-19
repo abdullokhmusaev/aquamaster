@@ -22,8 +22,8 @@ export function pageMetadata(locale: AppLocale, path: string, title: string | nu
       locale: locale === "uz" ? "uz_UZ" : "ru_RU",
       url: `${siteUrl}/${locale}${path}`,
       // A page-level `openGraph` replaces the inherited one, so reference the default image
-      // (src/app/[locale]/opengraph-image.tsx) explicitly.
-      images: [{ url: `${siteUrl}/${locale}/opengraph-image`, width: 1200, height: 630, alt: "AQUA MASTER" }],
+      // (public/og-image-1200x630.png) explicitly.
+      images: [{ url: `${siteUrl}/og-image-1200x630.png`, width: 1200, height: 630, alt: "AQUA MASTER" }],
       ...(title ? { title } : {}),
       description,
     },
