@@ -1,5 +1,3 @@
-import { TodoBadge } from "../ui/todo-badge";
-
 interface FaqListProps {
   items: { id: string; q: string; a: string | null }[];
   todoLabel: string;
@@ -18,12 +16,7 @@ export function FaqList({ items, todoLabel }: FaqListProps) {
             </span>
           </summary>
           <div className="px-4 pb-4 text-muted">
-            {item.a ?? (
-              <>
-                {todoLabel}
-                <TodoBadge note="Answer from the owner" />
-              </>
-            )}
+            {item.a ?? todoLabel}
           </div>
         </details>
       ))}

@@ -4,22 +4,9 @@
 // via `src/lib/site-links.ts`.
 import type { L10n, TrustStat } from "./types";
 
-export interface ContactPhone {
-  /** Person answering this number. */
-  name: string;
-  /** E.164, e.g. +998901234567 */
-  e164: string;
-  /** True while the number is a placeholder that must be replaced by the owner. */
-  placeholder?: boolean;
-}
-
 export const BRAND_NAME = "AQUA MASTER";
 
-/** TODO(owner): real phone numbers (decision B1). Both are placeholders from the template. */
-export const PHONES: readonly ContactPhone[] = [
-  { name: "Ismoil", e164: "+998935858687", placeholder: true },
-  { name: "Izzatilla", e164: "+998998857983", placeholder: true },
-];
+// Contact phones live in env (NEXT_PUBLIC_CONTACT_PHONES), see `src/lib/contact-phones.ts`.
 
 /** Available around the clock (owner's template: "24/7 — 24 SOAT, 7 KUN"). */
 export const OPEN_24_7 = true;

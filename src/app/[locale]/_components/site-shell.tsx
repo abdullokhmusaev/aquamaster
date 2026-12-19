@@ -3,9 +3,9 @@ import { getTranslations } from "next-intl/server";
 import { Footer } from "~/components/site/footer";
 import { Header } from "~/components/site/header";
 import { StickyCta } from "~/components/site/sticky-cta";
-import { BRAND_NAME, PHONES, TAGLINE } from "~/content/site";
+import { BRAND_NAME, TAGLINE } from "~/content/site";
 import { routing, type AppLocale } from "~/i18n/routing";
-import { botUrl, channelUrl, ctaLink, formatPhone, instagramUrl, telHref } from "~/lib/site-links";
+import { PHONES, botUrl, channelUrl, ctaLink, formatPhone, instagramUrl, telHref } from "~/lib/site-links";
 import { localeHref, NAV_KEYS, ROUTES, type RouteKey } from "~/lib/routes";
 
 interface SiteShellProps {
@@ -66,7 +66,6 @@ export async function SiteShell({ locale, page, path, navKey, children }: SiteSh
           name: p.name,
           display: formatPhone(p.e164),
           href: telHref(p.e164),
-          placeholder: p.placeholder,
         }))}
         nav={nav}
         social={{

@@ -20,6 +20,8 @@ export const env = createEnv({
     NEXT_PUBLIC_TELEGRAM_BOT_USERNAME: z.string().regex(/^[A-Za-z0-9_]{5,32}$/),
     NEXT_PUBLIC_TELEGRAM_CHANNEL_URL: z.string().url().default("https://t.me/AquaMaster_01"),
     NEXT_PUBLIC_INSTAGRAM_URL: z.string().url().optional(),
+    /** Staff phones: `Name:+998901234567,Name2:+998...` (append more any time; rebuild the site). Parsed/validated in src/lib/site-links.ts. */
+    NEXT_PUBLIC_CONTACT_PHONES: z.string().optional(),
     /**
      * Where the optimized video clips + posters are served from (nginx folder, see docs/deploy.md →
      * "Media"). Same-origin path or absolute URL, no trailing slash. Dev: http://localhost:4100
@@ -42,6 +44,7 @@ export const env = createEnv({
     NEXT_PUBLIC_TELEGRAM_BOT_USERNAME: process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME,
     NEXT_PUBLIC_TELEGRAM_CHANNEL_URL: process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL,
     NEXT_PUBLIC_INSTAGRAM_URL: process.env.NEXT_PUBLIC_INSTAGRAM_URL,
+    NEXT_PUBLIC_CONTACT_PHONES: process.env.NEXT_PUBLIC_CONTACT_PHONES,
     NEXT_PUBLIC_MEDIA_BASE_URL: process.env.NEXT_PUBLIC_MEDIA_BASE_URL,
     NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,
     NEXT_PUBLIC_YANDEX_METRICA_ID: process.env.NEXT_PUBLIC_YANDEX_METRICA_ID,

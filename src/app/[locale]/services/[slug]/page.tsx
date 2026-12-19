@@ -14,19 +14,17 @@ import { ProcessSteps } from "~/components/site/process-steps";
 import { ServiceCard } from "~/components/site/service-card";
 import { ButtonLink } from "~/components/ui/button-link";
 import { Section, SectionHeading } from "~/components/ui/section";
-import { TodoBadge } from "~/components/ui/todo-badge";
 import { getFaq } from "~/content/faq";
 import { GALLERY, getVideos, VIDEOS } from "~/content/gallery";
 import { PAGES } from "~/content/pages";
 import { PROCESS } from "~/content/process";
 import { getService, SERVICES } from "~/content/services";
-import { PHONES } from "~/content/site";
 import type { AppLocale } from "~/i18n/routing";
 import { localizeClip, localizeImage } from "~/lib/localize";
 import { pageMetadata } from "~/lib/metadata";
 import { faqLd, serviceLd } from "~/lib/structured-data";
 import { localeHref, ROUTES, servicePath } from "~/lib/routes";
-import { ctaLink, siteUrl, telHref } from "~/lib/site-links";
+import { PHONES, ctaLink, siteUrl, telHref } from "~/lib/site-links";
 import { SiteShell } from "../../_components/site-shell";
 
 type Props = { params: Promise<{ locale: AppLocale; slug: string }> };
@@ -139,7 +137,6 @@ export default async function ServicePage({ params }: Props) {
           ) : (
             <p className="mt-2 text-lg text-muted">
               {copy.priceNoNumber[locale]}
-              <TodoBadge note="“From” price for this service (decision B9)" />
             </p>
           )}
           {service.priceNote && <p className="mt-2 text-muted">{service.priceNote[locale]}</p>}

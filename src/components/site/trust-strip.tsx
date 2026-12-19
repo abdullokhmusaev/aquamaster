@@ -1,4 +1,3 @@
-import { TodoBadge } from "../ui/todo-badge";
 import { CheckIcon } from "./icons";
 
 interface TrustStripProps {
@@ -17,9 +16,9 @@ export function TrustStrip({ facts, stats }: TrustStripProps) {
           <span className="font-bold">{f}</span>
         </div>
       ))}
-      {stats.map((s) => (
+      {stats.filter((s) => s.value).map((s) => (
         <div key={s.label} className="rounded-[var(--radius-card)] bg-white p-4 shadow-[var(--shadow-card)]">
-          <p className="text-3xl font-extrabold text-sea-700">{s.value ?? <TodoBadge note="Real number from the owner" />}</p>
+          <p className="text-3xl font-extrabold text-sea-700">{s.value}</p>
           <p className="font-semibold text-muted">{s.label}</p>
         </div>
       ))}

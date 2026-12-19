@@ -24,5 +24,4 @@ export interface PhoneLink {
   name: string;
   display: string;
   href: string;
-  placeholder?: boolean;
 }

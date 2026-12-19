@@ -2,6 +2,8 @@
 // Each process validates only the group it uses, lazily, with a readable error.
 import { z, type ZodTypeAny } from "zod";
 
+import { contactPhonesSchema } from "~/lib/contact-phones";
+
 /** `FOO=` counts as "not set". */
 const optional = <T extends ZodTypeAny>(schema: T) =>
   z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
@@ -24,6 +26,7 @@ const schemas = {
     NEXT_PUBLIC_SITE_URL: optional(url),
     NEXT_PUBLIC_TELEGRAM_CHANNEL_URL: optional(url),
     NEXT_PUBLIC_INSTAGRAM_URL: optional(url),
+    NEXT_PUBLIC_CONTACT_PHONES: contactPhonesSchema,
   }),
   api: z.object({
     NODE_ENV: nodeEnv,

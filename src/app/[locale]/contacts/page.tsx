@@ -8,15 +8,13 @@ import { QrCode } from "~/components/site/qr-code";
 import { RegionList } from "~/components/site/region-list";
 import { ButtonLink } from "~/components/ui/button-link";
 import { Section } from "~/components/ui/section";
-import { TodoBadge } from "~/components/ui/todo-badge";
 import { PAGES } from "~/content/pages";
 import { REGIONS } from "~/content/regions";
-import { PHONES } from "~/content/site";
 import type { AppLocale } from "~/i18n/routing";
 import { pageMetadata } from "~/lib/metadata";
 import { localBusinessLd } from "~/lib/structured-data";
 import { localeHref, ROUTES } from "~/lib/routes";
-import { channelUrl, ctaLink, formatPhone, instagramUrl, siteUrl, telHref } from "~/lib/site-links";
+import { PHONES, channelUrl, ctaLink, formatPhone, instagramUrl, siteUrl, telHref } from "~/lib/site-links";
 import { SiteShell } from "../_components/site-shell";
 
 const PAGE = "contacts";
@@ -68,7 +66,6 @@ export default async function ContactsPage({ params }: Props) {
                   <ButtonLink href={telHref(p.e164)} variant="secondary" className="w-full justify-start" icon={<PhoneIcon />}>
                     {formatPhone(p.e164)} — {p.name}
                   </ButtonLink>
-                  {p.placeholder && <TodoBadge note="Real phone number" />}
                 </li>
               ))}
             </ul>
@@ -83,14 +80,10 @@ export default async function ContactsPage({ params }: Props) {
                 </ButtonLink>
               </li>
               <li>
-                {instagramUrl ? (
+                {instagramUrl && (
                   <ButtonLink href={instagramUrl} variant="secondary" className="w-full justify-start" icon={<InstagramIcon />}>
                     {t("footer.instagram")}
                   </ButtonLink>
-                ) : (
-                  <span className="text-muted">
-                    {t("footer.instagram")} <TodoBadge note="Instagram URL (NEXT_PUBLIC_INSTAGRAM_URL)" />
-                  </span>
                 )}
               </li>
             </ul>

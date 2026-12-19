@@ -7,13 +7,11 @@ import { MediaPlaceholder } from "~/components/site/media-placeholder";
 import { PageHeader } from "~/components/site/page-header";
 import { ButtonLink } from "~/components/ui/button-link";
 import { Section, SectionHeading } from "~/components/ui/section";
-import { TodoBadge } from "~/components/ui/todo-badge";
 import { PAGES } from "~/content/pages";
-import { PHONES } from "~/content/site";
 import type { AppLocale } from "~/i18n/routing";
 import { pageMetadata } from "~/lib/metadata";
 import { localeHref, ROUTES } from "~/lib/routes";
-import { channelUrl, ctaLink, siteUrl } from "~/lib/site-links";
+import { PHONES, channelUrl, ctaLink, siteUrl } from "~/lib/site-links";
 import { SiteShell } from "../_components/site-shell";
 
 const PAGE = "about";
@@ -41,10 +39,12 @@ export default async function AboutPage({ params }: Props) {
         currentUrl={`${siteUrl}/${locale}${ROUTES.about}`}
         breadcrumbs={[{ href: localeHref(locale, ROUTES.home), label: t("nav.home") }, { label: copy.title[locale] }]}
       />
-      <Section className="pt-0!">
-        <SectionHeading title={copy.storyTitle[locale]} />
-        <p className="max-w-3xl text-lg text-muted">{copy.story?.[locale] ?? <TodoBadge note="Your story" />}</p>
-      </Section>
+      {copy.story && (
+        <Section className="pt-0!">
+          <SectionHeading title={copy.storyTitle[locale]} />
+          <p className="max-w-3xl text-lg text-muted">{copy.story[locale]}</p>
+        </Section>
+      )}
       <Section tone="surface">
         <SectionHeading title={copy.teamTitle[locale]} />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

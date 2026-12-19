@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { Container } from "../ui/container";
-import { TodoBadge } from "../ui/todo-badge";
 import { ClockIcon, InstagramIcon, PhoneIcon, PinIcon, TelegramIcon } from "./icons";
 import { Logo } from "./logo";
 import type { CtaLink, NavItem, PhoneLink } from "./types";
@@ -47,7 +46,6 @@ export function Footer({ brand, homeHref, tagline, phones, nav, social, labels, 
                   <span>
                     <span className="font-semibold text-white">{p.display}</span> — {p.name}
                   </span>
-                  {p.placeholder && <TodoBadge note="Real phone number" />}
                 </a>
               </li>
             ))}

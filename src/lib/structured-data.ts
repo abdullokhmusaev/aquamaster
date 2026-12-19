@@ -1,13 +1,13 @@
-// JSON-LD builders (schema.org). Only real facts: placeholder phones and unanswered FAQs are left out.
-import { PHONES, BRAND_NAME } from "~/content/site";
+// JSON-LD builders (schema.org). Only real facts: unanswered FAQs are left out.
+import { BRAND_NAME } from "~/content/site";
 import { REGIONS } from "~/content/regions";
 import type { FaqItem, Locale, Service } from "~/content/types";
-import { channelUrl, instagramUrl, siteUrl } from "./site-links";
+import { PHONES, channelUrl, instagramUrl, siteUrl } from "./site-links";
 
 type Ld = Record<string, unknown>;
 
 export function localBusinessLd(locale: Locale): Ld {
-  const phones = PHONES.filter((p) => !p.placeholder).map((p) => p.e164);
+  const phones = PHONES.map((p) => p.e164);
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",

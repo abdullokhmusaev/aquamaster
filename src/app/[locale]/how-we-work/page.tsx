@@ -5,7 +5,6 @@ import { CtaBanner } from "~/components/site/cta-banner";
 import { PageHeader } from "~/components/site/page-header";
 import { ProcessSteps } from "~/components/site/process-steps";
 import { Section } from "~/components/ui/section";
-import { TodoBadge } from "~/components/ui/todo-badge";
 import { PAGES } from "~/content/pages";
 import { PROCESS } from "~/content/process";
 import type { L10n } from "~/content/types";
@@ -49,10 +48,10 @@ export default async function ProcessPage({ params }: Props) {
       </Section>
       <Section tone="surface">
         <div className="grid gap-4 md:grid-cols-2">
-          {blocks.map((b) => (
+          {blocks.filter((b) => b.text).map((b) => (
             <div key={b.title.uz} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
               <h2 className="text-xl font-extrabold">{b.title[locale]}</h2>
-              <p className="mt-2 text-muted">{b.text?.[locale] ?? <TodoBadge note="Text from the owner" />}</p>
+              <p className="mt-2 text-muted">{b.text?.[locale]}</p>
             </div>
           ))}
         </div>

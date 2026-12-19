@@ -3,7 +3,8 @@
 //
 // TODO(owner): review — decision B3. The Uzbek welcome template is the owner's text verbatim;
 // the other Uzbek texts are drafts from the spec; ALL Russian texts are drafts translated by Claude.
-import { BRAND_NAME, PHONES, type ContactPhone } from "~/content/site";
+import { BRAND_NAME } from "~/content/site";
+import { parseContactPhones, type ContactPhone } from "~/lib/contact-phones";
 
 export type BotLocale = "uz" | "ru";
 
@@ -144,8 +145,12 @@ Savollaringiz bo‘lsa, shu yerga yozing 👇`,
 
 export type BotTexts = (typeof texts)[BotLocale] & { welcome: string };
 
-export function t(locale: BotLocale): BotTexts {
-  return { ...texts[locale], welcome: welcome[locale](PHONES) };
+/** `phones` defaults to NEXT_PUBLIC_CONTACT_PHONES (validated at bot startup by `botEnv()`). */
+export function t(
+  locale: BotLocale,
+  phones: readonly ContactPhone[] = parseContactPhones(process.env.NEXT_PUBLIC_CONTACT_PHONES),
+): BotTexts {
+  return { ...texts[locale], welcome: welcome[locale](phones) };
 }
 
 /** "Later" button labels in every locale (the user may have switched app language mid-flow). */

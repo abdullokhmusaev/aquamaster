@@ -22,14 +22,14 @@ import { PAGES } from "~/content/pages";
 import { PROCESS } from "~/content/process";
 import { REGIONS } from "~/content/regions";
 import { SERVICES } from "~/content/services";
-import { PHONES, TRUST_STATS } from "~/content/site";
+import { TRUST_STATS } from "~/content/site";
 import { TESTIMONIALS } from "~/content/testimonials";
 import type { AppLocale } from "~/i18n/routing";
 import { localizeClip, localizeImage } from "~/lib/localize";
 import { pageMetadata } from "~/lib/metadata";
 import { localBusinessLd } from "~/lib/structured-data";
 import { localeHref, ROUTES, servicePath } from "~/lib/routes";
-import { channelUrl, ctaLink, instagramUrl, telHref } from "~/lib/site-links";
+import { PHONES, channelUrl, ctaLink, instagramUrl, telHref } from "~/lib/site-links";
 import { SiteShell } from "./_components/site-shell";
 
 const PAGE = "home";

@@ -1,5 +1,4 @@
 import { cn } from "../ui/cn";
-import { TodoBadge } from "../ui/todo-badge";
 
 /** Fixed-ratio stand-in for owner media that isn't provided yet (no layout shift). */
 export function MediaPlaceholder({ label, ratio = "4/3", className }: { label: string; ratio?: string; className?: string }) {
@@ -16,7 +15,6 @@ export function MediaPlaceholder({ label, ratio = "4/3", className }: { label: s
       </svg>
       <p className="relative px-4 text-sm font-semibold text-sea-800">
         {label}
-        <TodoBadge note="Photo/video from the owner" />
       </p>
     </div>
   );

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { parseContactPhones } from "~/lib/contact-phones";
 import { BOT_LOCALES, LATER_BUTTON_LABELS, pickLocale, t } from "./texts";
 
 describe("bot texts", () => {
@@ -17,8 +18,12 @@ describe("bot texts", () => {
   });
 
   it("welcome template lists every phone", () => {
-    expect(t("uz").welcome).toContain("📱 +998901234567 — Abraham");
-    expect(t("uz").welcome).toContain("📱 +998901234567 — Noah");
+    const phones = [
+      { name: "Abraham", e164: "+998901234567" },
+      { name: "Noah", e164: "+998901234568" },
+    ];
+    expect(t("uz", phones).welcome).toContain("📱 +998901234567 — Abraham");
+    expect(t("uz", phones).welcome).toContain("📱 +998901234568 — Noah");
   });
 
   it("pickLocale", () => {
@@ -32,5 +37,20 @@ describe("bot texts", () => {
   it("recognises 'later' in every locale", () => {
     expect(LATER_BUTTON_LABELS.has("Keyinroq")).toBe(true);
     expect(LATER_BUTTON_LABELS.has("Позже")).toBe(true);
+  });
+});
+
+describe("parseContactPhones", () => {
+  it("parses Name:+E164 lists separated by , or ;", () => {
+    expect(parseContactPhones("Ismoil:+998935858687, Izzatilla : +998998857983;Ali Valiyev:+998901112233")).toEqual([
+      { name: "Ismoil", e164: "+998935858687" },
+      { name: "Izzatilla", e164: "+998998857983" },
+      { name: "Ali Valiyev", e164: "+998901112233" },
+    ]);
+  });
+  it("empty → no phones; malformed → throws", () => {
+    expect(parseContactPhones(undefined)).toEqual([]);
+    expect(parseContactPhones("  ")).toEqual([]);
+    expect(() => parseContactPhones("Ismoil:998935858687")).toThrow();
   });
 });
