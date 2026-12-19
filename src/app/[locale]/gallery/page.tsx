@@ -1,19 +1,20 @@
 import { type Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { ClipGrid } from "~/components/site/clip-grid";
 import { CtaBanner } from "~/components/site/cta-banner";
 import { GalleryBrowser } from "~/components/site/gallery-browser";
 import { TelegramIcon } from "~/components/site/icons";
 import { MediaPlaceholder } from "~/components/site/media-placeholder";
 import { PageHeader } from "~/components/site/page-header";
-import { VideoFacade } from "~/components/site/video-facade";
 import { ButtonLink } from "~/components/ui/button-link";
 import { Section, SectionHeading } from "~/components/ui/section";
 import { GALLERY, VIDEOS } from "~/content/gallery";
 import { PAGES } from "~/content/pages";
 import { SERVICES } from "~/content/services";
+import type { ClipTopic } from "~/content/types";
 import type { AppLocale } from "~/i18n/routing";
-import { localizeImage, localizeVideo } from "~/lib/localize";
+import { localizeClip, localizeImage } from "~/lib/localize";
 import { pageMetadata } from "~/lib/metadata";
 import { localeHref, ROUTES } from "~/lib/routes";
 import { channelUrl, ctaLink, siteUrl } from "~/lib/site-links";
@@ -55,7 +56,26 @@ export default async function GalleryPage({ params }: Props) {
         breadcrumbs={[{ href: localeHref(locale, ROUTES.home), label: t("nav.home") }, { label: copy.title[locale] }]}
       />
 
-      <Section className="pt-0!">
+      {VIDEOS.length > 0 && (
+        <Section className="pt-0!">
+          <SectionHeading title={copy.bestTitle[locale]} lead={copy.bestLead[locale]} />
+          <ClipGrid
+            clips={VIDEOS.map((v) => localizeClip(v, locale))}
+            filters={[
+              { tag: "best", label: copy.filters.best[locale] },
+              { tag: "*", label: copy.filters.all[locale] },
+              ...(Object.keys(copy.filters.topics) as ClipTopic[]).map((topic) => ({
+                tag: topic,
+                label: copy.filters.topics[topic][locale],
+              })),
+            ]}
+            labels={{ play: t.raw("common.playVideo") as string, close: t("common.close") }}
+            eager={6}
+          />
+        </Section>
+      )}
+
+      <Section tone={VIDEOS.length > 0 ? "surface" : "white"} className={VIDEOS.length > 0 ? undefined : "pt-0!"}>
         <h2 className="sr-only">{copy.photosTitle[locale]}</h2>
         {items.length > 0 ? (
           <GalleryBrowser
@@ -84,17 +104,6 @@ export default async function GalleryPage({ params }: Props) {
           </>
         )}
       </Section>
-
-      {VIDEOS.length > 0 && (
-        <Section tone="surface">
-          <SectionHeading title={copy.videosTitle[locale]} />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {VIDEOS.map((v) => (
-              <VideoFacade key={v.id} video={localizeVideo(v, locale)} playLabel={t("common.playVideo", { title: v.title[locale] })} />
-            ))}
-          </div>
-        </Section>
-      )}
 
       <Section>
         <CtaBanner

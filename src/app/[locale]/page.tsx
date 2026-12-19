@@ -2,22 +2,21 @@ import { type Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { BeforeAfter } from "~/components/site/before-after";
+import { ClipGrid } from "~/components/site/clip-grid";
 import { CtaBanner } from "~/components/site/cta-banner";
 import { FaqList } from "~/components/site/faq-list";
 import { HeroVideo } from "~/components/site/hero-video";
 import { ArrowIcon, PhoneIcon, TelegramIcon } from "~/components/site/icons";
 import { JsonLd } from "~/components/site/json-ld";
-import { MediaPlaceholder } from "~/components/site/media-placeholder";
 import { ProcessSteps } from "~/components/site/process-steps";
 import { RegionList } from "~/components/site/region-list";
 import { ServiceCard } from "~/components/site/service-card";
 import { TestimonialList } from "~/components/site/testimonial-list";
 import { TrustStrip } from "~/components/site/trust-strip";
-import { VideoFacade } from "~/components/site/video-facade";
 import { ButtonLink } from "~/components/ui/button-link";
 import { Section, SectionHeading } from "~/components/ui/section";
 import { FAQ } from "~/content/faq";
-import { featuredPairs, HERO_VIDEO, VIDEOS } from "~/content/gallery";
+import { featuredPairs, getVideos, HERO_VIDEO, HOME_VIDEO_IDS } from "~/content/gallery";
 import { HOME } from "~/content/home";
 import { PAGES } from "~/content/pages";
 import { PROCESS } from "~/content/process";
@@ -26,7 +25,7 @@ import { SERVICES } from "~/content/services";
 import { PHONES, TRUST_STATS } from "~/content/site";
 import { TESTIMONIALS } from "~/content/testimonials";
 import type { AppLocale } from "~/i18n/routing";
-import { localizeImage, localizeVideo } from "~/lib/localize";
+import { localizeClip, localizeImage } from "~/lib/localize";
 import { pageMetadata } from "~/lib/metadata";
 import { localBusinessLd } from "~/lib/structured-data";
 import { localeHref, ROUTES, servicePath } from "~/lib/routes";
@@ -49,7 +48,7 @@ export default async function HomePage({ params }: Props) {
   const copy = PAGES.home;
   const phone = PHONES[0];
   const pairs = featuredPairs(4);
-  const videos = VIDEOS.slice(0, 3);
+  const videos = getVideos(HOME_VIDEO_IDS);
   const call = phone ? { href: telHref(phone.e164), label: t("cta.call"), ctaId: "call" } : undefined;
 
   return (
@@ -99,29 +98,29 @@ export default async function HomePage({ params }: Props) {
         />
       </Section>
 
-      {/* 3. Before / after */}
-      <Section tone="surface">
-        <SectionHeading title={copy.beforeAfter.title[locale]} lead={copy.beforeAfter.lead[locale]} />
-        <div className="grid gap-6 md:grid-cols-2">
-          {pairs.length > 0
-            ? pairs.map((p) =>
-                p.before && p.after ? (
-                  <figure key={p.id}>
-                    <BeforeAfter
-                      before={localizeImage(p.before, locale)}
-                      after={localizeImage(p.after, locale)}
-                      labels={{ before: t("common.before"), after: t("common.after"), compare: t("common.compare") }}
-                    />
-                    <figcaption className="mt-2 font-semibold">{p.caption[locale]}</figcaption>
-                  </figure>
-                ) : null,
-              )
-            : [0, 1].map((i) => <MediaPlaceholder key={i} label={`${t("common.before")} / ${t("common.after")}`} />)}
-        </div>
-        <ButtonLink href={localeHref(locale, ROUTES.gallery)} variant="secondary" className="mt-8" icon={<ArrowIcon />}>
-          {t("common.seeAll")}
-        </ButtonLink>
-      </Section>
+      {/* 3. Before / after (only when real pairs exist) */}
+      {pairs.length > 0 && (
+        <Section tone="surface">
+          <SectionHeading title={copy.beforeAfter.title[locale]} lead={copy.beforeAfter.lead[locale]} />
+          <div className="grid gap-6 md:grid-cols-2">
+            {pairs.map((p) =>
+              p.before && p.after ? (
+                <figure key={p.id}>
+                  <BeforeAfter
+                    before={localizeImage(p.before, locale)}
+                    after={localizeImage(p.after, locale)}
+                    labels={{ before: t("common.before"), after: t("common.after"), compare: t("common.compare") }}
+                  />
+                  <figcaption className="mt-2 font-semibold">{p.caption[locale]}</figcaption>
+                </figure>
+              ) : null,
+            )}
+          </div>
+          <ButtonLink href={localeHref(locale, ROUTES.gallery)} variant="secondary" className="mt-8" icon={<ArrowIcon />}>
+            {t("common.seeAll")}
+          </ButtonLink>
+        </Section>
+      )}
 
       {/* 4. Services */}
       <Section>
@@ -153,22 +152,18 @@ export default async function HomePage({ params }: Props) {
       {/* 6. Videos */}
       <Section>
         <SectionHeading title={copy.videos.title[locale]} lead={copy.videos.lead[locale]} />
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          {videos.length > 0
-            ? videos.map((v) => (
-                <VideoFacade
-                  key={v.id}
-                  video={localizeVideo(v, locale)}
-                  playLabel={t("common.playVideo", { title: v.title[locale] })}
-                />
-              ))
-            : [0, 1, 2].map((i) => (
-                <MediaPlaceholder key={i} ratio="9/16" label={copy.videos.title[locale]} className={i === 2 ? "hidden md:grid" : ""} />
-              ))}
+        <ClipGrid
+          clips={videos.map((v) => localizeClip(v, locale))}
+          labels={{ play: t.raw("common.playVideo") as string, close: t("common.close") }}
+        />
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href={localeHref(locale, ROUTES.gallery)} icon={<ArrowIcon />}>
+            {t("common.seeAll")}
+          </ButtonLink>
+          <ButtonLink href={channelUrl} variant="secondary" icon={<TelegramIcon />}>
+            {t("common.channelMore")}
+          </ButtonLink>
         </div>
-        <ButtonLink href={channelUrl} variant="secondary" className="mt-8" icon={<TelegramIcon />}>
-          {t("common.channelMore")}
-        </ButtonLink>
       </Section>
 
       {/* 7. Fish & food teaser */}

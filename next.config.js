@@ -17,6 +17,12 @@ const config = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      // "Uy va ofislarga chiqib xizmat" was split into home-service + office-service (M4 media rework).
+      { source: "/:locale(uz|ru)/services/home-office-service", destination: "/:locale/services/home-service", permanent: true },
+    ];
+  },
 };
 
 export default withNextIntl(config);

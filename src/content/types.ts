@@ -14,16 +14,26 @@ export interface MediaImage {
   blurDataURL?: string;
 }
 
+/** Topic of a self-hosted clip = its folder in `static/` (see scripts/optimize-clips.ts). */
+export type ClipTopic = "jizzakh-zomin-trip" | "home-service" | "offices-and-public" | "before-after" | "decor-and-outdoor" | "showcase";
+
 /** Decision A7: where a video is hosted. */
 export interface MediaVideo {
   id: string;
   kind: "file" | "youtube" | "telegram";
-  /** File path, YouTube id, or Telegram post "AquaMaster_01/123". */
+  /** File URL (served by nginx, see NEXT_PUBLIC_MEDIA_BASE_URL), YouTube id, or Telegram post "AquaMaster_01/123". */
   src: string;
   poster?: MediaImage;
   title: L10n;
   vertical?: boolean;
   serviceSlugs?: string[];
+  /** Pixel size of the encoded file (for `kind: "file"`): reserves space → no layout shift. */
+  width?: number;
+  height?: number;
+  durationSec?: number;
+  topic?: ClipTopic;
+  /** Part of the "best works" selection on the Ishlarimiz page. */
+  featured?: boolean;
 }
 
 export interface ServiceStep {

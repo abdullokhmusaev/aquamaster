@@ -67,7 +67,14 @@ export const SERVICES: readonly Service[] = [
     ],
     faqIds: ["price", "frequency", "fish-out", "fish-safe"],
     galleryIds: [],
-    videoIds: [],
+    videoIds: [
+      "home-service/post-062",
+      "home-service/post-068",
+      "home-service/post-019",
+      "home-service/post-094",
+      "jizzakh-zomin-trip/post-034",
+      "jizzakh-zomin-trip/post-037",
+    ],
     seo: {
       title: { uz: "Akvarium tozalash Toshkentda — 24/7", ru: "Чистка аквариума в Ташкенте — 24/7" },
       description: {
@@ -97,7 +104,13 @@ export const SERVICES: readonly Service[] = [
     steps: [],
     faqIds: ["frequency", "fish-safe"],
     galleryIds: [],
-    videoIds: [],
+    videoIds: [
+      "before-after/post-066",
+      "before-after/post-067",
+      "before-after/post-087",
+      "before-after/post-086",
+      "home-service/post-090",
+    ],
     seo: {
       title: { uz: "Akvarium suvini almashtirish va tekshirish", ru: "Замена и проверка воды в аквариуме" },
       description: {
@@ -127,7 +140,11 @@ export const SERVICES: readonly Service[] = [
     steps: [],
     faqIds: [],
     galleryIds: [],
-    videoIds: [],
+    videoIds: [
+      "home-service/post-085",
+      "home-service/post-090",
+      "home-service/post-071",
+    ],
     seo: {
       title: { uz: "Akvarium filtri, nasosi va yoritishini sozlash", ru: "Настройка фильтра, помпы и света в аквариуме" },
       description: {
@@ -157,7 +174,14 @@ export const SERVICES: readonly Service[] = [
     steps: [],
     faqIds: [],
     galleryIds: [],
-    videoIds: [],
+    videoIds: [
+      "showcase/post-011",
+      "showcase/post-008",
+      "showcase/post-016",
+      "showcase/post-018",
+      "decor-and-outdoor/post-017",
+      "jizzakh-zomin-trip/post-036",
+    ],
     seo: {
       title: { uz: "Akvarium bezatish va dizayn", ru: "Оформление и дизайн аквариума" },
       description: {
@@ -187,7 +211,11 @@ export const SERVICES: readonly Service[] = [
     steps: [],
     faqIds: [],
     galleryIds: [],
-    videoIds: [],
+    videoIds: [
+      "home-service/post-058",
+      "showcase/post-045",
+      "showcase/post-046",
+    ],
     seo: {
       title: { uz: "Baliqlarni parvarish qilish va oziqlantirish", ru: "Уход за аквариумными рыбами и кормление" },
       description: {
@@ -227,32 +255,143 @@ export const SERVICES: readonly Service[] = [
     },
   },
   {
-    slug: "home-office-service",
-    icon: "🚗",
+    slug: "home-service",
+    icon: "🏠",
     featured: false,
     order: 7,
-    title: { uz: "Uy va ofislarga chiqib xizmat ko‘rsatish", ru: "Выезд на дом и в офис" },
+    title: { uz: "Uyga chiqib xizmat ko‘rsatish", ru: "Выезд на дом" },
     summary: {
-      uz: "Toshkent shahri va barcha viloyatlarda uy va ofislarga borib xizmat ko‘rsatamiz.",
-      ru: "Выезжаем на дом и в офис по Ташкенту и всем областям.",
+      uz: "Uyingizga kelib akvariumni joyida tozalaymiz va parvarish qilamiz.",
+      ru: "Приезжаем к вам домой и обслуживаем аквариум на месте.",
     },
     intro: {
-      uz: "Akvariumni hech qayerga olib borish shart emas — mutaxassisimiz o‘zi keladi. 24/7.",
-      ru: "Аквариум никуда везти не нужно — мастер приедет сам. 24/7.",
+      uz: "Akvariumni hech qayerga olib borish shart emas — mutaxassisimiz uyingizga o‘zi keladi. Toshkent shahri va barcha viloyatlarda, 24/7.",
+      ru: "Аквариум никуда везти не нужно — мастер приедет к вам домой сам. Ташкент и все области, 24/7.",
     },
     includes: {
-      uz: ["Uy va ofislarga chiqish", "Toshkent shahri va barcha viloyatlar", "24/7"],
-      ru: ["Выезд на дом и в офис", "Ташкент и все области", "24/7"],
+      uz: [
+        "Uyingizga chiqish",
+        "Akvariumni joyida tozalash",
+        "Suvni almashtirish va filtrni yuvish",
+        "Grunt va dekoratsiyalarni tozalash",
+      ],
+      ru: [
+        "Выезд к вам домой",
+        "Чистка аквариума на месте",
+        "Замена воды и промывка фильтра",
+        "Чистка грунта и декораций",
+      ],
     },
     steps: [],
     faqIds: ["regions", "urgent"],
     galleryIds: [],
-    videoIds: [],
+    videoIds: [
+      "home-service/post-084",
+      "home-service/post-093",
+      "home-service/post-068",
+      "home-service/post-069",
+      "home-service/post-055",
+      "showcase/post-070",
+    ],
     seo: {
-      title: { uz: "Akvarium xizmati uyga va ofisga — 24/7", ru: "Обслуживание аквариумов на дому и в офисе — 24/7" },
+      title: { uz: "Akvarium xizmati uyga chiqib — 24/7", ru: "Обслуживание аквариумов на дому — 24/7" },
       description: {
-        uz: "Akvarium xizmati uy va ofislarga chiqib: Toshkent shahri va barcha viloyatlar, 24/7.",
-        ru: "Обслуживание аквариумов с выездом на дом и в офис: Ташкент и все области, 24/7.",
+        uz: "Akvariumni uyingizda tozalash va parvarish qilish: Toshkent shahri va barcha viloyatlar, 24/7.",
+        ru: "Чистка и обслуживание аквариума у вас дома: Ташкент и все области, 24/7.",
+      },
+    },
+  },
+  {
+    slug: "office-service",
+    icon: "🏢",
+    featured: false,
+    order: 8,
+    title: { uz: "Ofis va tashkilotlarga chiqib xizmat", ru: "Выезд в офис и организации" },
+    summary: {
+      uz: "Ofis, do‘kon va muassasalardagi akvariumlarni tozalaymiz va tartibda saqlaymiz.",
+      ru: "Чистим и поддерживаем в порядке аквариумы в офисах, магазинах и учреждениях.",
+    },
+    intro: {
+      uz: "Ofis, do‘kon yoki muassasadagi akvarium ham toza va chiroyli turishi kerak. Mutaxassisimiz o‘zi keladi — Toshkent shahri va barcha viloyatlarda, 24/7.",
+      ru: "Аквариум в офисе, магазине или учреждении тоже должен быть чистым и красивым. Мастер приедет сам — Ташкент и все области, 24/7.",
+    },
+    includes: {
+      uz: [
+        "Ofis, do‘kon va muassasalarga chiqish",
+        "Akvariumni joyida tozalash",
+        "Filtr va suv holatini tekshirish",
+        "Dekoratsiyani tartibga keltirish",
+      ],
+      ru: [
+        "Выезд в офис, магазин или учреждение",
+        "Чистка аквариума на месте",
+        "Проверка фильтра и состояния воды",
+        "Приведение декораций в порядок",
+      ],
+    },
+    steps: [],
+    faqIds: ["regions", "urgent"],
+    galleryIds: [],
+    videoIds: [
+      "offices-and-public/post-072",
+      "offices-and-public/post-075",
+      "offices-and-public/post-073",
+      "offices-and-public/post-074",
+      "offices-and-public/post-056",
+      "offices-and-public/post-057",
+    ],
+    seo: {
+      title: { uz: "Ofis va do‘kon akvariumlarini tozalash — 24/7", ru: "Обслуживание аквариумов в офисах и магазинах — 24/7" },
+      description: {
+        uz: "Ofis, do‘kon va muassasalardagi akvariumlarni tozalash va parvarish qilish. Toshkent shahri va barcha viloyatlar, 24/7.",
+        ru: "Чистка и обслуживание аквариумов в офисах, магазинах и учреждениях. Ташкент и все области, 24/7.",
+      },
+    },
+  },
+  {
+    slug: "regional-service",
+    icon: "🗺️",
+    featured: true,
+    order: 9,
+    title: { uz: "Viloyatlarda xizmat ko‘rsatish", ru: "Обслуживание в регионах" },
+    summary: {
+      uz: "Toshkentdan tashqarida ham — viloyat va tumanlarga chiqib akvarium xizmati.",
+      ru: "Не только Ташкент — выезжаем в области и районы.",
+    },
+    intro: {
+      uz: "Akvarium Toshkentdan tashqarida bo‘lsa ham, mutaxassisimiz yetib boradi. Masalan, jamoamiz Jizzax viloyatining Zomin tumaniga borib, katta akvariumlarni tozaladi va marjon hamda dekoratsiyalarni joyiga qo‘ydi.",
+      ru: "Даже если аквариум за пределами Ташкента, мастер доедет. Например, наша команда выезжала в Зоминский район Джизакской области: чистила большие аквариумы и расставляла кораллы и декор.",
+    },
+    includes: {
+      uz: [
+        "Viloyat va tumanlarga chiqish",
+        "Katta va murakkab akvariumlarni tozalash",
+        "Marjon va dekoratsiyalarni yuvish va joylashtirish",
+        "Manzil va vaqtni Telegram orqali kelishamiz",
+      ],
+      ru: [
+        "Выезд в области и районы",
+        "Чистка больших и сложных аквариумов",
+        "Промывка и расстановка кораллов и декора",
+        "Адрес и время согласуем в Telegram",
+      ],
+    },
+    steps: [],
+    faqIds: ["regions", "urgent"],
+    galleryIds: [],
+    videoIds: [
+      "jizzakh-zomin-trip/post-027",
+      "jizzakh-zomin-trip/post-028",
+      "jizzakh-zomin-trip/post-031",
+      "jizzakh-zomin-trip/post-038",
+      "jizzakh-zomin-trip/post-040",
+      "jizzakh-zomin-trip/post-041",
+    ],
+    seo: {
+      title: { uz: "Akvarium xizmati viloyatlarda — Jizzax va boshqa hududlar", ru: "Обслуживание аквариумов в регионах — Джизак и другие области" },
+      description: {
+        uz: "Toshkentdan tashqarida akvarium tozalash va parvarish qilish: viloyat va tumanlarga chiqamiz. Telegram orqali yozing.",
+        ru: "Чистка и обслуживание аквариумов за пределами Ташкента: выезжаем в области и районы. Пишите в Telegram.",
       },
     },
   },

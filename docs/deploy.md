@@ -79,6 +79,33 @@ cat current/VERSION                         # git sha + build time
 Bot: process log shows `[bot] @<username> polling`; `/start` in Telegram → template + phone prompt.
 Staff group: add the bot, send `/chatid`, put the id into `.env` → restart only the bot.
 
+## Media (video clips + posters)
+
+The clips are **not** part of the bundle (≈120 MB). Build them once on your machine, copy the folder to
+the web server, and let nginx serve it:
+
+```bash
+pnpm media:clips                                   # originals in static/<topic>/ → static/optimized/
+rsync -av static/optimized/ user@vps:/var/www/aquamaster-media/clips/
+```
+
+```nginx
+# inside the aquamaster.uz server block (same origin → no CORS, no extra DNS)
+location /media/clips/ {
+    alias /var/www/aquamaster-media/clips/;
+    expires 30d;
+    add_header Cache-Control "public, immutable";
+    add_header Accept-Ranges bytes;          # video seeking
+    access_log off;
+}
+```
+
+Default `NEXT_PUBLIC_MEDIA_BASE_URL` is `/media/clips`. To use another host (e.g. `https://media.aquamaster.uz`)
+set it in `.env.production` and rebuild (it is baked in at build time). Locally: `pnpm media:serve` +
+`NEXT_PUBLIC_MEDIA_BASE_URL=http://localhost:4100` in `.env`.
+
+After re-encoding a clip, change its file name or bump it (cache is `immutable`).
+
 ## Process notes
 
 | process | env it needs | port | logs prefix | restart when |

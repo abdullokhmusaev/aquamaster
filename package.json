@@ -22,7 +22,9 @@
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "db:smoke": "tsx --env-file-if-exists=.env scripts/db-smoke.ts",
-    "media:optimize": "tsx scripts/optimize-media.ts"
+    "media:optimize": "tsx scripts/optimize-media.ts",
+    "media:clips": "tsx scripts/optimize-clips.ts",
+    "media:serve": "tsx scripts/serve-media.ts"
   },
   "dependencies": {
     "@t3-oss/env-nextjs": "^0.12.0",

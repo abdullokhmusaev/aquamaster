@@ -46,6 +46,8 @@ yarn-error.log*
 .idea
 # media originals (optimized copies live in public/media)
 /media-src/
+# video clips: originals + optimized output (copied to the web server, never committed)
+/static/
 
 # release bundles (pnpm bundle)
 /dist/

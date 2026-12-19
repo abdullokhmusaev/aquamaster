@@ -1,6 +1,6 @@
 // Per-page copy (headings, leads, longer texts). Uzbek drafts + Russian draft translations.
 // TODO(owner): review all wording. Facts that only the owner knows are `null` → TODO(owner) marker.
-import type { L10n } from "./types";
+import type { ClipTopic, L10n } from "./types";
 
 type Copy = { title: L10n; lead?: L10n };
 
@@ -77,6 +77,23 @@ export const PAGES = {
     },
     photosTitle: { uz: "Rasmlar", ru: "Фото" },
     videosTitle: { uz: "Videolar", ru: "Видео" },
+    bestTitle: { uz: "Eng yaxshi ishlarimiz", ru: "Лучшие работы" },
+    bestLead: {
+      uz: "Videoni ochish uchun bosing. Mavzu bo‘yicha saralash mumkin.",
+      ru: "Нажмите, чтобы открыть видео. Можно отфильтровать по теме.",
+    },
+    filters: {
+      best: { uz: "Eng yaxshilari", ru: "Лучшие" },
+      all: { uz: "Hammasi", ru: "Все" },
+      topics: {
+        "jizzakh-zomin-trip": { uz: "Viloyatlarda", ru: "В регионах" },
+        "home-service": { uz: "Uyda", ru: "Дома" },
+        "offices-and-public": { uz: "Ofis va do‘konlarda", ru: "В офисах и магазинах" },
+        "before-after": { uz: "Oldin va keyin", ru: "До и после" },
+        "decor-and-outdoor": { uz: "Dekor va hovuz", ru: "Декор и пруд" },
+        showcase: { uz: "Tayyor akvariumlar", ru: "Готовые аквариумы" },
+      } satisfies Record<ClipTopic, L10n>,
+    },
     empty: {
       uz: "Rasmlar va videolar tez orada qo‘shiladi. Hozircha ishlarimizni Telegram kanalimizda ko‘ring.",
       ru: "Фото и видео скоро появятся. А пока смотрите наши работы в Telegram-канале.",

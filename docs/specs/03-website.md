@@ -58,7 +58,10 @@ Proposed service pages (decision B10 confirms grouping):
 4. `design-decoration` — Bezatish, dizayn, o‘simliklar va dekoratsiyalar
 5. `fish-care-feeding` — Baliqlarni parvarish qilish va oziqlantirish bo‘yicha maslahat
 6. `fish-disease-consulting` — Baliqlar kasalliklari bo‘yicha maslahat
-7. `home-office-service` — Uy va ofislarga chiqib xizmat ko‘rsatish
+7. `home-service` — Uyga chiqib xizmat ko‘rsatish
+8. `office-service` — Ofis va tashkilotlarga chiqib xizmat
+9. `regional-service` — Viloyatlarda xizmat ko‘rsatish (Jizzax/Zomin trip footage)
+(2026-12-18: 7 was split into 7–8 and 9 added — see decisions log.)
 (+ fish & food sales as a section, not a page, until the shop exists)
 
 ### Gallery `/gallery` [w_gallery_*]

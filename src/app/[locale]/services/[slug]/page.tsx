@@ -4,26 +4,25 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { BeforeAfter } from "~/components/site/before-after";
 import { Checklist } from "~/components/site/checklist";
+import { ClipGrid } from "~/components/site/clip-grid";
 import { CtaBanner } from "~/components/site/cta-banner";
 import { FaqList } from "~/components/site/faq-list";
 import { PhoneIcon, TelegramIcon } from "~/components/site/icons";
 import { JsonLd } from "~/components/site/json-ld";
-import { MediaPlaceholder } from "~/components/site/media-placeholder";
 import { PageHeader } from "~/components/site/page-header";
 import { ProcessSteps } from "~/components/site/process-steps";
 import { ServiceCard } from "~/components/site/service-card";
-import { VideoFacade } from "~/components/site/video-facade";
 import { ButtonLink } from "~/components/ui/button-link";
 import { Section, SectionHeading } from "~/components/ui/section";
 import { TodoBadge } from "~/components/ui/todo-badge";
 import { getFaq } from "~/content/faq";
-import { GALLERY, VIDEOS } from "~/content/gallery";
+import { GALLERY, getVideos, VIDEOS } from "~/content/gallery";
 import { PAGES } from "~/content/pages";
 import { PROCESS } from "~/content/process";
 import { getService, SERVICES } from "~/content/services";
 import { PHONES } from "~/content/site";
 import type { AppLocale } from "~/i18n/routing";
-import { localizeImage, localizeVideo } from "~/lib/localize";
+import { localizeClip, localizeImage } from "~/lib/localize";
 import { pageMetadata } from "~/lib/metadata";
 import { faqLd, serviceLd } from "~/lib/structured-data";
 import { localeHref, ROUTES, servicePath } from "~/lib/routes";
@@ -61,7 +60,11 @@ export default async function ServicePage({ params }: Props) {
     text: s.text[locale],
   }));
   const pairs = GALLERY.filter((g) => g.serviceSlugs.includes(slug) && g.before && g.after).slice(0, 3);
-  const videos = VIDEOS.filter((v) => service.videoIds.includes(v.id) || v.serviceSlugs?.includes(slug)).slice(0, 3);
+  const hasResults = pairs.length > 0;
+  const videos = [
+    ...getVideos(service.videoIds),
+    ...VIDEOS.filter((v) => v.serviceSlugs?.includes(slug) && !service.videoIds.includes(v.id)),
+  ].slice(0, 6);
   const faq = getFaq(service.faqIds);
   const labels = { before: t("common.before"), after: t("common.after"), compare: t("common.compare") };
 
@@ -100,30 +103,29 @@ export default async function ServicePage({ params }: Props) {
         <ProcessSteps steps={steps} />
       </Section>
 
-      <Section>
-        <SectionHeading title={copy.resultsTitle[locale]} />
-        <div className="grid gap-6 md:grid-cols-2">
-          {pairs.length > 0
-            ? pairs.map((p) =>
-                p.before && p.after ? (
-                  <figure key={p.id}>
-                    <BeforeAfter before={localizeImage(p.before, locale)} after={localizeImage(p.after, locale)} labels={labels} />
-                    <figcaption className="mt-2 font-semibold">{p.caption[locale]}</figcaption>
-                  </figure>
-                ) : null,
-              )
-            : [0, 1].map((i) => <MediaPlaceholder key={i} label={`${labels.before} / ${labels.after}`} />)}
-        </div>
-      </Section>
+      {hasResults && (
+        <Section>
+          <SectionHeading title={copy.resultsTitle[locale]} />
+          <div className="grid gap-6 md:grid-cols-2">
+            {pairs.map((p) =>
+              p.before && p.after ? (
+                <figure key={p.id}>
+                  <BeforeAfter before={localizeImage(p.before, locale)} after={localizeImage(p.after, locale)} labels={labels} />
+                  <figcaption className="mt-2 font-semibold">{p.caption[locale]}</figcaption>
+                </figure>
+              ) : null,
+            )}
+          </div>
+        </Section>
+      )}
 
       {videos.length > 0 && (
-        <Section tone="surface">
+        <Section tone={hasResults ? "surface" : undefined}>
           <SectionHeading title={copy.videosTitle[locale]} />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-            {videos.map((v) => (
-              <VideoFacade key={v.id} video={localizeVideo(v, locale)} playLabel={t("common.playVideo", { title: v.title[locale] })} />
-            ))}
-          </div>
+          <ClipGrid
+            clips={videos.map((v) => localizeClip(v, locale))}
+            labels={{ play: t.raw("common.playVideo") as string, close: t("common.close") }}
+          />
         </Section>
       )}
 
