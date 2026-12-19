@@ -28,6 +28,11 @@ pnpm bundle                         # → dist/  +  release/aquamaster-<sha>.tgz
 `NEXT_PUBLIC_*` are baked into the website at build time → rebuild after changing them.
 Everything else is read at runtime from the VPS `.env`.
 
+compress the dist folder
+
+`build_name=build-$(date +%FT%H-%M) && COPYFILE_DISABLE=1 tar --no-mac-metadata -cvf "${build_name}.tar" -s "/^dist/${build_name}/" dist`
+
+
 ## 2. Ship
 
 ```bash
