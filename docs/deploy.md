@@ -3,13 +3,16 @@
 ```
 aquamaster.uz        ──▶  web  (Next.js standalone)   127.0.0.1:3000   web/server.js
 api.aquamaster.uz    ──▶  api  (Node HTTP + tRPC)     127.0.0.1:4000   api/index.mjs
-Telegram  ◀── long polling ──  bot                     (no port)        bot/index.mjs
+bot.aquamaster.uz    ──▶  bot  (grammY, webhook)       127.0.0.1:4001   bot/index.mjs
+   ▲ Telegram POSTs every update to https://bot.aquamaster.uz/telegram/webhook
                      api, bot ──▶ Postgres on the VPS (127.0.0.1:5432)
 ```
 
 Each process is independent: start, stop, restart, log and monitor them separately. The website
-needs no database and no bot secrets. The bot needs no public URL (long polling), so it works
-before DNS/TLS exist. How you supervise them (systemd, pm2, tmux…) and how you expose ports
+needs no database and no bot secrets. The bot is event-driven: Telegram pushes each update to its
+webhook (needs DNS + TLS for `bot.aquamaster.uz`). On start the bot registers the webhook itself
+(`setWebhook` with `TELEGRAM_WEBHOOK_URL` + `TELEGRAM_WEBHOOK_SECRET`). Leave
+`TELEGRAM_WEBHOOK_URL` empty and it falls back to long polling (local dev, or before DNS exists). How you supervise them (systemd, pm2, tmux…) and how you expose ports
 (nginx, direct, …) is up to you — examples below are just a starting point.
 
 > Data-law note (not legal advice): with the VPS + Postgres in Uzbekistan, personal data stays in
@@ -45,7 +48,27 @@ scp release/aquamaster-<sha>.tgz user@vps:/opt/aquamaster/releases/
 - Postgres: database + user for the app.
 - `/opt/aquamaster/.env` — from `dist/.env.example`, with production values:
   `DATABASE_URL`, `TELEGRAM_BOT_TOKEN` (production bot), `TELEGRAM_STAFF_CHAT_ID`,
+  `TELEGRAM_WEBHOOK_URL=https://bot.aquamaster.uz`, `TELEGRAM_WEBHOOK_SECRET` (`openssl rand -hex 32`),
   `NEXT_PUBLIC_SITE_URL` (also used by the bot's buttons and the API's CORS), ports/hosts.
+- DNS `bot.aquamaster.uz` → VPS, TLS certificate, and the nginx block below. Telegram only
+  delivers to `https://` on port 443, 80, 88 or 8443.
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name bot.aquamaster.uz;
+    # ssl_certificate … (certbot)
+
+    location = /telegram/webhook {
+        proxy_pass http://127.0.0.1:4001;
+        proxy_set_header Host $host;
+        proxy_read_timeout 60s;
+        client_max_body_size 1m;
+    }
+    location = /health { proxy_pass http://127.0.0.1:4001; }   # optional: public uptime check
+    location / { return 404; }
+}
+```
 
 Suggested layout:
 
@@ -77,11 +100,15 @@ Rollback: point `current` at the previous release and restart (migrations are fo
 
 ```bash
 curl -s http://127.0.0.1:4000/health        # {"status":"ok","db":true}  (503 if the DB is down)
+curl -s http://127.0.0.1:4001/health        # {"status":"ok","db":true,"mode":"webhook"}
 curl -sI http://127.0.0.1:3000/uz           # 200
 cat current/VERSION                         # git sha + build time
 ```
 
-Bot: process log shows `[bot] @<username> polling`; `/start` in Telegram → template + phone prompt.
+Bot: process log shows `[bot] @<username> webhook → https://bot.aquamaster.uz/telegram/webhook (pending 0…)`;
+`/start` in Telegram → template + phone prompt, and the staff group gets the notification.
+If updates don’t arrive, ask Telegram what it sees (run on the VPS, token from `.env`):
+`curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getWebhookInfo"` → `last_error_message`.
 Staff group: add the bot, send `/chatid`, put the id into `.env` → restart only the bot.
 
 ## Media (video clips + posters)
@@ -117,11 +144,14 @@ After re-encoding a clip, change its file name or bump it (cache is `immutable`)
 |---|---|---|---|---|
 | web | `HOSTNAME`, `PORT` (+ baked-in `NEXT_PUBLIC_*`) | 3000 | Next.js | new release |
 | api | `DATABASE_URL`, `API_HOST`, `API_PORT`, `API_CORS_ORIGINS`/`NEXT_PUBLIC_SITE_URL` | 4000 | `[api]` | new release, `.env` change |
-| bot | `DATABASE_URL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_STAFF_CHAT_ID`, `NEXT_PUBLIC_*` links | — | `[bot]` | new release, `.env` change |
+| bot | `DATABASE_URL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_STAFF_CHAT_ID`, `TELEGRAM_WEBHOOK_URL`, `TELEGRAM_WEBHOOK_SECRET`, `BOT_HOST`, `BOT_PORT`, `NEXT_PUBLIC_*` links | 4001 | `[bot]` | new release, `.env` change |
 | migrate | `DATABASE_URL` | — | `[migrate]` | before starting a new release |
 
-- Run exactly **one** bot process per token. Two pollers (or your laptop with the production
-  token) → Telegram `409 Conflict`. Use a separate dev bot locally.
+- Run exactly **one** bot process per token. Use a separate dev bot locally: `pnpm bot:dev`
+  (polling) with the production token would remove production's webhook — it refuses to start
+  when a webhook is set, unless you pass `--force`.
+- Restarting the bot loses nothing: the webhook stays registered and Telegram queues updates
+  until the process is back.
 - api and bot shut down gracefully on `SIGTERM` (finish in-flight work, close the DB pool).
 - Missing/invalid env → the process exits immediately with a list of the bad variables.
 - Images on the website are optimized by sharp's WebAssembly build (bundled; platform-neutral).

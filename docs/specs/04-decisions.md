@@ -57,6 +57,15 @@ Status: decided · ~~Answer (2026-12-15): webhook route inside the Next.js app.~
 `src/server/bot/main.ts` → bundle `bot/index.mjs`. Commands/descriptions are synced on every start
 (no `bot:setup` step). No public endpoint needed; one poller per token. Webhook route and
 `TELEGRAM_WEBHOOK_SECRET` removed.
+**Revised 2026-12-20 (owner):** the bot process stays separate but is **event-driven via webhook**
+and has its own port. Telegram POSTs each update to `https://bot.aquamaster.uz/telegram/webhook`
+→ nginx (TLS) → `BOT_HOST:BOT_PORT` (default `127.0.0.1:4001`); the `X-Telegram-Bot-Api-Secret-Token`
+header must equal `TELEGRAM_WEBHOOK_SECRET` (checked constant-time before anything else → 401).
+Mode is picked from env: `TELEGRAM_WEBHOOK_URL` set → webhook (the process calls `setWebhook`
+on every start, idempotent; no setup script); empty → long polling (local dev, owner's choice
+"auto"). `GET /health` (`{status, db, mode}`) is served in both modes. Polling refuses to start
+when the token has a webhook set (looks like production) unless `--force`. Public host:
+own subdomain `bot.aquamaster.uz` (owner's choice over `api.aquamaster.uz/telegram/*`).
 
 ### B1 · Real contact data
 Ask: real phone numbers and the name for each (template shows `+998901234567` twice as placeholders).
@@ -161,7 +170,8 @@ process supervision are the owner's choice. Runbook: `docs/deploy.md`.
 ### A15 · Process layout (added 2026-12-16)
 Status: decided · Answer: three independent processes, monitored/debugged separately:
 **web** (Next.js standalone, aquamaster.uz) · **api** (plain Node HTTP server, `api.aquamaster.uz`:
-`/health`, `/trpc/*`; own subdomain so it never collides with page paths) · **bot** (long polling).
+`/health`, `/trpc/*`; own subdomain so it never collides with page paths) · **bot** (long polling;
+since 2026-12-20 webhook on `bot.aquamaster.uz` → `127.0.0.1:4001`, see A5).
 Next.js has no `/api/*` routes; the website does not import `src/server/*` and needs no DB.
 Plus a one-shot **migrate** entry. · Date: 2026-12-16
 
@@ -222,4 +232,5 @@ Status: decided · Answer: Not yet — `NEXT_PUBLIC_SITE_URL` is TODO(owner) (aq
 - **2026-12-18 · M4 media** — Owner supplied 60 videos from the Telegram channel (`static/<topic>/`, gitignored). `pnpm media:clips` (ffmpeg) re-encodes them: vertical 720×1280 → 540×960; Telegram round videos → centre-cropped 336×336 **squares** (drops the circle corners and baked-in "TELEGRAM" watermark); H.264 CRF 26–27, AAC mono 64k, `+faststart`, plus a poster JPEG each. 395 MB → ~119 MB for 57 clips (post 20 = 1 s, posts 76/77 = third-party signage are skipped). Output `static/optimized/` is **not** in the bundle: owner copies it to the web server and nginx serves it at `NEXT_PUBLIC_MEDIA_BASE_URL` (default `/media/clips`; dev `http://localhost:4100` via `pnpm media:serve`). Supersedes the "videos as Telegram/YouTube embeds" default of A7 for these clips; hero loop is still TODO(owner).
 - **2026-12-18 · M4 media** — Loading rule: posters load with the page, the `<video>` element only exists inside the lightbox `<dialog>` after a tap (`ClipGrid`), so no video bytes are fetched until requested; closing stops the download. Clip catalog + uz/ru titles: `src/content/gallery.ts` (`VIDEOS`); per-service clips: `Service.videoIds`; home: `HOME_VIDEO_IDS`; `/gallery` shows the `featured` clips ("Eng yaxshilari") with topic filter chips.
 - **2026-12-18 · M4 media** — Services: `home-office-service` split into `home-service` + `office-service`; new `regional-service` ("Viloyatlarda xizmat ko‘rsatish", featured) for the Jizzax/Zomin trip. Old URL 308-redirects to `home-service` (`next.config.js`). `fish-disease-consulting` has no matching footage and shows none. Service copy is a draft for the owner to review (no claims beyond what the footage shows).
+- **2026-12-20 · A5 webhook** — grammY 1.48: once `webhookCallback()` has been created, `bot.start()` throws ("already started via webhooks"), so the callback is only created in webhook mode. Callback options `onTimeout: "return"`, 25 s: a slow handler gets a 200 and finishes in the background instead of Telegram redelivering the update (duplicate replies). Handlers already run in `bot.errorBoundary`, so handler errors also answer 200; only an unreadable body answers 400. Shutdown keeps the webhook registered (Telegram queues updates during a restart). New env: `TELEGRAM_WEBHOOK_URL`, `TELEGRAM_WEBHOOK_SECRET`, `BOT_HOST`, `BOT_PORT`. Code: `src/server/bot/server.ts` (+ `server.test.ts`), `src/server/bot/main.ts`.
 - **2026-12-19 · B12 brand** — Removed the generated `opengraph-image.tsx` (Latin-only, no logo); the brand OG PNG is served statically from `public/` and referenced explicitly in `layout.tsx` and `src/lib/metadata.ts` (a page-level `openGraph` replaces the inherited one). `Logo` component renders the outlined SVG logos (header: horizontal, footer: on-dark).

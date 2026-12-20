@@ -64,7 +64,7 @@ milestone. The phone numbers in the welcome template (`+998901234567`) are place
 ```bash
 pnpm dev            # web process: Next.js dev server
 pnpm api:dev        # api process (api.aquamaster.uz): /health, /trpc/*
-pnpm bot:dev        # bot process: long polling (dev bot token)
+pnpm bot:dev        # bot process: long polling locally (dev bot token); webhook on the VPS
 pnpm bundle         # production bundle → dist/{web,api,bot,migrate} + release/*.tgz
 pnpm db:generate    # drizzle-kit generate (migrations)
 pnpm db:migrate     # apply migrations
@@ -97,7 +97,7 @@ pnpm typecheck && pnpm lint && pnpm build
 - Don't upgrade major dependency versions, and don't add heavy dependencies (UI kits, animation
   libs, CMS, state managers), without asking.
 - No secrets in git. Use a separate **dev bot token** locally; the production bot runs as its own
-  long-polling process on the VPS (only one poller per token).
+  webhook process on the VPS (bot.aquamaster.uz → 127.0.0.1:4001; one running bot per token).
 
 ## Definition of done (MVP)
 

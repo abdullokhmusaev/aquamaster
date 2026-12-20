@@ -5,7 +5,7 @@
  *   → dist/
  *       web/       Next.js standalone server   node --env-file=.env web/server.js
  *       api/       api.aquamaster.uz           node --env-file=.env api/index.mjs
- *       bot/       Telegram long polling       node --env-file=.env bot/index.mjs
+ *       bot/       Telegram bot (webhook)      node --env-file=.env bot/index.mjs
  *       migrate/   SQL migrations              node --env-file=.env migrate/index.mjs
  *       .env.example, VERSION
  *   → release/aquamaster-<git sha>.tgz          (scp/rsync this to the VPS)

@@ -5,6 +5,10 @@
 > aquamaster.uz), **api** (Node HTTP, api.aquamaster.uz: `/health`, `/trpc/*`) and **bot**
 > (grammY long polling) — built locally with `pnpm bundle` and copied to the VPS. See
 > `docs/deploy.md`. Webhook/Vercel/Docker passages below are kept for history.
+>
+> **Update 2026-12-20 (A5):** the bot process now receives updates by **webhook** on its own port
+> (`bot.aquamaster.uz/telegram/webhook` → `127.0.0.1:4001`, plus `GET /health`); long polling is
+> only used locally when `TELEGRAM_WEBHOOK_URL` is empty. Still no route inside Next.js.
 
 Library: **grammY** (TypeScript-first, serverless-friendly). Add `grammy` only; no plugins are
 needed for the MVP (no sessions, no conversations — the flow is stateless).

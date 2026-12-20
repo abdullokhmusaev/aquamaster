@@ -16,18 +16,36 @@ const schemas = {
     NODE_ENV: nodeEnv,
     DATABASE_URL: z.string().url(),
   }),
-  bot: z.object({
-    NODE_ENV: nodeEnv,
-    /** Dev bot token locally, production bot token on the VPS. */
-    TELEGRAM_BOT_TOKEN: z.string().regex(/^\d+:[A-Za-z0-9_-]{30,}$/, "invalid bot token"),
-    /** Staff group id (negative). Optional: notifications are skipped (with a warning) until set. */
-    TELEGRAM_STAFF_CHAT_ID: optional(z.string().regex(/^-?\d+$/, "numeric chat id, e.g. -1001234567890")),
-    // Links under the welcome message (same values the website is built with).
-    NEXT_PUBLIC_SITE_URL: optional(url),
-    NEXT_PUBLIC_TELEGRAM_CHANNEL_URL: optional(url),
-    NEXT_PUBLIC_INSTAGRAM_URL: optional(url),
-    NEXT_PUBLIC_CONTACT_PHONES: contactPhonesSchema,
-  }),
+  bot: z
+    .object({
+      NODE_ENV: nodeEnv,
+      /** Dev bot token locally, production bot token on the VPS. */
+      TELEGRAM_BOT_TOKEN: z.string().regex(/^\d+:[A-Za-z0-9_-]{30,}$/, "invalid bot token"),
+      /**
+       * Public HTTPS base URL that reaches this process (e.g. https://bot.aquamaster.uz).
+       * Set → webhook mode: Telegram POSTs every update to <url>/telegram/webhook.
+       * Empty → long polling (local dev). Decision A5, revised 2026-12-20.
+       */
+      TELEGRAM_WEBHOOK_URL: optional(url.refine((v) => v.startsWith("https://"), "must start with https://")),
+      /** Secret Telegram echoes in X-Telegram-Bot-Api-Secret-Token. Required in webhook mode. */
+      TELEGRAM_WEBHOOK_SECRET: optional(
+        z.string().regex(/^[A-Za-z0-9_-]{32,256}$/, "32–256 chars of A-Z a-z 0-9 _ - (openssl rand -hex 32)"),
+      ),
+      /** The bot's own HTTP server: GET /health always, POST /telegram/webhook in webhook mode. */
+      BOT_HOST: z.string().default("127.0.0.1"),
+      BOT_PORT: z.coerce.number().int().min(1).max(65535).default(4001),
+      /** Staff group id (negative). Optional: notifications are skipped (with a warning) until set. */
+      TELEGRAM_STAFF_CHAT_ID: optional(z.string().regex(/^-?\d+$/, "numeric chat id, e.g. -1001234567890")),
+      // Links under the welcome message (same values the website is built with).
+      NEXT_PUBLIC_SITE_URL: optional(url),
+      NEXT_PUBLIC_TELEGRAM_CHANNEL_URL: optional(url),
+      NEXT_PUBLIC_INSTAGRAM_URL: optional(url),
+      NEXT_PUBLIC_CONTACT_PHONES: contactPhonesSchema,
+    })
+    .refine((e) => !e.TELEGRAM_WEBHOOK_URL || e.TELEGRAM_WEBHOOK_SECRET, {
+      path: ["TELEGRAM_WEBHOOK_SECRET"],
+      message: "required when TELEGRAM_WEBHOOK_URL is set",
+    }),
   api: z.object({
     NODE_ENV: nodeEnv,
     API_HOST: z.string().default("127.0.0.1"),
