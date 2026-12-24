@@ -183,7 +183,8 @@ public, build-time) and `src/server/env.ts` (api/bot/migrate, runtime, per-proce
 
 ### B13 · Domain
 Ask: domain name (bought? which registrar? `.uz` requires local registration).
-Status: decided · Answer: Not yet — `NEXT_PUBLIC_SITE_URL` is TODO(owner) (aquamaster.uz + api.aquamaster.uz assumed). · Date: 2026-12-15
+Status: decided · ~~Answer: Not yet — `NEXT_PUBLIC_SITE_URL` is TODO(owner) (aquamaster.uz + api.aquamaster.uz assumed). · Date: 2026-12-15~~
+**Update 2026-12-24 (owner):** website is **https://aquamaster.uz**. The bot's welcome template now ends its contact block with a website line (`🌐 Veb-sayt: …` / `🌐 Сайт: …`) taken from `NEXT_PUBLIC_SITE_URL`, falling back to `https://aquamaster.uz` (`PRODUCTION_SITE_URL` in `src/content/site.ts`) when that isn't a public https URL.
 
 ---
 

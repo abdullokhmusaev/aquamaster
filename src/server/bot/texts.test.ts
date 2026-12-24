@@ -26,6 +26,13 @@ describe("bot texts", () => {
     expect(t("uz", phones).welcome).toContain("📱 +998901234568 — Noah");
   });
 
+  it.each(BOT_LOCALES)("%s welcome template links the website", (locale) => {
+    expect(t(locale, [], "https://aquamaster.uz/").welcome).toContain(" https://aquamaster.uz\n");
+    // local dev URL is not linkable in Telegram → production site
+    expect(t(locale, [], "http://localhost:3000").welcome).toContain("https://aquamaster.uz");
+    expect(t(locale, [], undefined).welcome).toContain("https://aquamaster.uz");
+  });
+
   it("pickLocale", () => {
     expect(pickLocale("ru")).toBe("ru");
     expect(pickLocale("uk")).toBe("ru");

@@ -2,17 +2,9 @@ import { InlineKeyboard, Keyboard } from "grammy";
 
 import type { BotLinks } from "./context";
 import { t, type BotLocale } from "./texts";
+import { isPublicHttpsUrl } from "./urls";
 
-/** Telegram rejects URL buttons pointing at localhost / non-https origins. */
-export function isPublicHttpsUrl(url: string | undefined): url is string {
-  if (!url) return false;
-  try {
-    const u = new URL(url);
-    return u.protocol === "https:" && !/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(u.hostname);
-  } catch {
-    return false;
-  }
-}
+export { isPublicHttpsUrl };
 
 /** URL buttons under the welcome message, 2 per row; a button is hidden if its URL isn't usable. */
 export function welcomeKeyboard(locale: BotLocale, links: BotLinks): InlineKeyboard | undefined {

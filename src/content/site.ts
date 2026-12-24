@@ -5,6 +5,8 @@
 import type { L10n, TrustStat } from "./types";
 
 export const BRAND_NAME = "AQUA MASTER";
+/** Production website (decision B13). Fallback when NEXT_PUBLIC_SITE_URL is not a public https URL. */
+export const PRODUCTION_SITE_URL = "https://aquamaster.uz";
 
 // Contact phones live in env (NEXT_PUBLIC_CONTACT_PHONES), see `src/lib/contact-phones.ts`.
 

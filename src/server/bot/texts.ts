@@ -3,8 +3,9 @@
 //
 // TODO(owner): review — decision B3. The Uzbek welcome template is the owner's text verbatim;
 // the other Uzbek texts are drafts from the spec; ALL Russian texts are drafts translated by Claude.
-import { BRAND_NAME } from "~/content/site";
+import { BRAND_NAME, PRODUCTION_SITE_URL } from "~/content/site";
 import { parseContactPhones, type ContactPhone } from "~/lib/contact-phones";
+import { isPublicHttpsUrl } from "./urls";
 
 export type BotLocale = "uz" | "ru";
 
@@ -18,8 +19,13 @@ function phoneLines(phones: readonly ContactPhone[]): string {
   return phones.map((p) => `📱 ${p.e164} — ${p.name}`).join("\n");
 }
 
-const welcome: Record<BotLocale, (phones: readonly ContactPhone[]) => string> = {
-  uz: (phones) => `✨ ${BRAND_NAME} — AKVARIUM XIZMATLARI ✨
+/** Website shown in the welcome text: NEXT_PUBLIC_SITE_URL if public https, else production. */
+export function publicSiteUrl(siteUrl: string | undefined): string {
+  return (isPublicHttpsUrl(siteUrl) ? siteUrl : PRODUCTION_SITE_URL).replace(/\/+$/, "");
+}
+
+const welcome: Record<BotLocale, (phones: readonly ContactPhone[], site: string) => string> = {
+  uz: (phones, site) => `✨ ${BRAND_NAME} — AKVARIUM XIZMATLARI ✨
 
 🐟 BIZNING XIZMATLARIMIZ:
 
@@ -45,9 +51,12 @@ const welcome: Record<BotLocale, (phones: readonly ContactPhone[]) => string> = 
 
 📞 MUROJAAT UCHUN:
 ${phoneLines(phones)}
+
+🌐 Veb-sayt: ${site}
+
 🌊 ${BRAND_NAME} — SOG‘LOM BALIQ, GO‘ZAL AKVARIUM! 🐠`,
 
-  ru: (phones) => `✨ ${BRAND_NAME} — УСЛУГИ ДЛЯ АКВАРИУМОВ ✨
+  ru: (phones, site) => `✨ ${BRAND_NAME} — УСЛУГИ ДЛЯ АКВАРИУМОВ ✨
 
 🐟 НАШИ УСЛУГИ:
 
@@ -73,6 +82,9 @@ ${phoneLines(phones)}
 
 📞 ДЛЯ СВЯЗИ:
 ${phoneLines(phones)}
+
+🌐 Сайт: ${site}
+
 🌊 ${BRAND_NAME} — ЗДОРОВЫЕ РЫБЫ, КРАСИВЫЙ АКВАРИУМ! 🐠`,
 };
 
@@ -145,12 +157,16 @@ Savollaringiz bo‘lsa, shu yerga yozing 👇`,
 
 export type BotTexts = (typeof texts)[BotLocale] & { welcome: string };
 
-/** `phones` defaults to NEXT_PUBLIC_CONTACT_PHONES (validated at bot startup by `botEnv()`). */
+/**
+ * `phones` defaults to NEXT_PUBLIC_CONTACT_PHONES (validated at bot startup by `botEnv()`),
+ * `siteUrl` to NEXT_PUBLIC_SITE_URL (falls back to https://aquamaster.uz, see `publicSiteUrl`).
+ */
 export function t(
   locale: BotLocale,
   phones: readonly ContactPhone[] = parseContactPhones(process.env.NEXT_PUBLIC_CONTACT_PHONES),
+  siteUrl: string | undefined = process.env.NEXT_PUBLIC_SITE_URL,
 ): BotTexts {
-  return { ...texts[locale], welcome: welcome[locale](phones) };
+  return { ...texts[locale], welcome: welcome[locale](phones, publicSiteUrl(siteUrl)) };
 }
 
 /** "Later" button labels in every locale (the user may have switched app language mid-flow). */
